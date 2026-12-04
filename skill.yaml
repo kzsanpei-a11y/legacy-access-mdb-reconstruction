@@ -1,0 +1,24 @@
+name: legacy_access_mdb_reconstruction
+title: Rebuild a Legacy Access MDB File
+description: Rebuild a legacy Access MDB file so it opens for reading and writing in the user desktop Access environment, using a byte copy of the original as the base when a fresh file cannot carry its collation.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:c3165cd6-e88a-47d4-9289-40881275e4c5
+  - message:be691598-36bc-4df9-4ca9-ae49-c297e52169ea
+  - assistant-msg-e3cd7427-d560-4d4b-8b51-dde453321a04
+  - assistant-msg-052bff66-2908-412e-b627-85abef77e2d3
+  - assistant-msg-66c9e483-8837-40d7-9af4-92639500bd53
+  - assistant-msg-69d68edf-517e-11bc-b451-984c7258a181
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 30 days, at least one legacy MDB rebuild made with this skill is verified for reading and writing on the user real device with no DAO error 3265 attributable to a freshly created file, and no rebuild repeats a wrong root cause already ruled out. If no MDB work occurs in the window, the result is inconclusive rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-11-18 a user request (message:c3165cd6-e88a-47d4-9289-40881275e4c5) for reconstructed MDB files led to delivery, then DAO error 3265 on MyAccess (message:be691598-36bc-4df9-4ca9-ae49-c297e52169ea). The assistant misdiagnosed the cause twice, first as missing field properties and date defaults (assistant-msg-e3cd7427-d560-4d4b-8b51-dde453321a04) and then as a missing reference (assistant-msg-052bff66-2908-412e-b627-85abef77e2d3), and the error recurred. Byte comparison established the real cause: original files use Japanese collation LCID 1041 indexes the creation tool cannot write. The byte-copy base fix (assistant-msg-66c9e483-8837-40d7-9af4-92639500bd53) was confirmed by the user for both slip files (assistant-msg-69d68edf-517e-11bc-b451-984c7258a181) and reused for the contacts MDB the same day. Skill search found no existing skill covering Access, Jet, MDB reconstruction or Jackcess collation limits, so this is a distinct reusable method, not a duplicate. The 101 opaque exec and browser tool failures and the repeated handoff suppressions were checked and not proposed: the failures carry no command detail or repeated skill-addressable pattern, and handoff suppression is a cadence policy outside skill scope.'
+  review_after: 2026-12-19T03:28:37.270470+00:00
+  reviewed_at: 2026-11-19T03:28:37.270470+00:00
+  run_id: sirun_5c12ae4433624c4eb763c5094723aa28
